@@ -1,12 +1,15 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
+import { AuthProvider } from "../app/providers/auth-provider";
 import { AppRouter } from "../app/router";
 
 test("task creation flow navigates to detail page shell", async () => {
   render(
     <MemoryRouter initialEntries={["/tasks/new"]}>
-      <AppRouter />
+      <AuthProvider>
+        <AppRouter />
+      </AuthProvider>
     </MemoryRouter>,
   );
 

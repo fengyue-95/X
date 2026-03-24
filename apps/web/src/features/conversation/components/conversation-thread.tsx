@@ -7,7 +7,7 @@ interface ConversationThreadProps {
   messages?: ConversationMessageViewModel[];
 }
 
-const defaultMessages: ConversationMessageViewModel[] = [
+export const defaultConversationMessages: ConversationMessageViewModel[] = [
   {
     id: "m-1",
     role: "user",
@@ -52,7 +52,7 @@ const defaultMessages: ConversationMessageViewModel[] = [
 
 /** 会话线程只保留用户真正需要阅读的消息，把高密度执行细节留给 inspector。 */
 export function ConversationThread({
-  messages = defaultMessages,
+  messages = defaultConversationMessages,
 }: ConversationThreadProps) {
   return (
     <section className="conversation-thread">

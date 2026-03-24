@@ -1,5 +1,7 @@
 /** 统一封装前端 API 访问，避免页面组件直接拼接请求细节。 */
 
+import { ConversationMessageViewModel } from "../../features/conversation/components/message-card";
+
 export interface OverviewSnapshot {
   activeTasks: number;
   pendingApprovals: number;
@@ -18,6 +20,16 @@ export interface CreateTaskResponse {
   taskId: string;
 }
 
+export interface SendConversationMessagePayload {
+  conversationId: string;
+  text: string;
+}
+
+export interface SendConversationMessageResponse {
+  message: ConversationMessageViewModel;
+  taskId: string;
+}
+
 /** API 客户端当前先提供稳定接口，后续再接真实后端。 */
 export class ApiClient {
   async fetchOverview(): Promise<OverviewSnapshot> {
@@ -31,6 +43,22 @@ export class ApiClient {
 
   async createTask(_payload: CreateTaskPayload): Promise<CreateTaskResponse> {
     return { taskId: "task-demo" };
+  }
+
+  async sendConversationMessage(
+    payload: SendConversationMessagePayload,
+  ): Promise<SendConversationMessageResponse> {
+    return {
+      message: {
+        id: `message-${Date.now()}`,
+        role: "user",
+        messageType: "text",
+        content: {
+          text: payload.text,
+        },
+      },
+      taskId: `task-${payload.conversationId}`,
+    };
   }
 }
 

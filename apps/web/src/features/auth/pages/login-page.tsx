@@ -3,7 +3,12 @@ import { useState } from "react";
 import { AuthPanel, AuthTabKey } from "../components/auth-panel";
 import { LoginForm } from "../components/login-form";
 import { RegisterForm } from "../components/register-form";
-import { authApiClient } from "../../../shared/api/auth";
+import {
+  authApiClient,
+  InviteCodeVerification,
+  LoginPayload,
+  RegisterPayload,
+} from "../../../shared/api/auth";
 import { PageFrame } from "../../../shared/ui/page-frame";
 
 const authSignals = [
@@ -12,9 +17,24 @@ const authSignals = [
   "Approvals",
 ];
 
+interface LoginPageProps {
+  onLogin?: (payload: LoginPayload) => Promise<void>;
+  onRegister?: (payload: RegisterPayload) => Promise<void>;
+  onVerifyInviteCode?: (inviteCode: string) => Promise<InviteCodeVerification>;
+}
+
 /** 登录页改为 chat-first 产品入口，左侧负责建立任务控制台的产品感，右侧承载真实认证入口。 */
-export function LoginPage() {
+export function LoginPage({
+  onLogin,
+  onRegister,
+  onVerifyInviteCode,
+}: LoginPageProps) {
   const [activeTab, setActiveTab] = useState<AuthTabKey>("login");
+  const loginHandler = onLogin ?? ((payload: LoginPayload) => authApiClient.login(payload).then(() => undefined));
+  const registerHandler =
+    onRegister ?? ((payload: RegisterPayload) => authApiClient.register(payload).then(() => undefined));
+  const verifyInviteCodeHandler =
+    onVerifyInviteCode ?? ((inviteCode: string) => authApiClient.verifyInviteCode(inviteCode));
 
   return (
     <PageFrame>
@@ -52,11 +72,11 @@ export function LoginPage() {
 
         <AuthPanel activeTab={activeTab} onTabChange={setActiveTab}>
           {activeTab === "login" ? (
-            <LoginForm onSubmit={(payload) => authApiClient.login(payload).then(() => undefined)} />
+            <LoginForm onSubmit={loginHandler} />
           ) : (
             <RegisterForm
-              onSubmit={(payload) => authApiClient.register(payload).then(() => undefined)}
-              onVerifyInviteCode={(inviteCode) => authApiClient.verifyInviteCode(inviteCode)}
+              onSubmit={registerHandler}
+              onVerifyInviteCode={verifyInviteCodeHandler}
             />
           )}
         </AuthPanel>
