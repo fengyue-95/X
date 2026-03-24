@@ -1,6 +1,6 @@
 # Control Tower
 
-多 Agent 任务控制台项目。
+多 Agent chat-first 任务控制台项目。
 
 当前仓库按以下边界组织：
 
@@ -10,26 +10,86 @@
 
 当前 MVP 已具备：
 
-- 多租户任务对象与 DAG 基础调度抽象
-- 任务实时事件流与 WebSocket 推送
-- 审批服务与审批中心页面
-- 模型适配层、工具运行时、沙盒抽象、记忆与观测 façade
-- Web 控制台的总览页、新建任务页、任务详情页和审批中心
-- 最小闭环：创建任务后跳转到详情页骨架，并返回初始 task/run/root step
+- 邀请码注册、账号登录、当前用户与邀请码预校验接口
+- chat-first 登录页与会话工作台
+- conversation -> task/run 的最小桥接
+- 右侧执行检查器，包含 DAG、搜索、浏览器、审批和事件流视图
+- PostgreSQL/Redis/Mongo/Qdrant/Langfuse/Embeddings 的清晰配置入口
 
-本地开发：
+## 入口流程
+
+当前产品入口已经切成：
+
+1. 打开 `/`
+2. 进入登录/注册双态页面
+3. 注册时必须填写邀请码
+4. 登录成功后跳转到 `/conversations/1`
+5. 在 chat-first 会话页里输入任务目标，系统会创建最小消息与 task 载荷
+
+## 配置文件位置
+
+真实配置请按下面两个层级补充：
+
+- 后端配置模型：`/Users/fengyue/PycharmProjects/X/apps/api/src/control_tower_api/config/`
+- 配置样板文件：`/Users/fengyue/PycharmProjects/X/config/examples/`
+
+当前已经拆好的配置文件包括：
+
+- `app.example.toml`
+- `auth.example.toml`
+- `postgres.example.toml`
+- `redis.example.toml`
+- `mongo.example.toml`
+- `qdrant.example.toml`
+- `models.example.toml`
+- `embeddings.example.toml`
+- `langfuse.example.toml`
+
+建议你先从这些文件补值，再把真实读取逻辑接到部署环境里。
+
+## 本地运行
+
+后端：
+
+```bash
+cd /Users/fengyue/PycharmProjects/X/apps/api
+uv sync
+uv run uvicorn control_tower_api.main:create_app --factory --host 0.0.0.0 --port 8000 --reload
+```
+
+前端：
+
+```bash
+cd /Users/fengyue/PycharmProjects/X/apps/web
+npm install
+npm run dev -- --host 0.0.0.0 --port 5173
+```
+
+浏览器入口：
+
+```text
+http://localhost:5173/
+```
+
+## 验证命令
+
+后端测试：
 
 ```bash
 cd /Users/fengyue/PycharmProjects/X/apps/api
 uv run pytest tests -v
 ```
 
+前端测试：
+
 ```bash
 cd /Users/fengyue/PycharmProjects/X/apps/web
 npm run test -- --run
 ```
 
+前端构建：
+
 ```bash
 cd /Users/fengyue/PycharmProjects/X/apps/web
-npm run dev
+npm run build
 ```
