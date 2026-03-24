@@ -11,6 +11,7 @@ class User:
     user_id: str
     email: str
     password: str
+    display_name: str | None = None
 
 
 @dataclass(slots=True)
