@@ -2,14 +2,33 @@
 
 from fastapi import FastAPI
 
+from control_tower_api.approvals.router import router as approvals_router
+from control_tower_api.approvals.service import ApprovalService, InMemoryApprovalRepository
+from control_tower_api.realtime.event_bus import InMemoryEventBus
+from control_tower_api.realtime.websocket_router import router as websocket_router
 
-def create_app() -> FastAPI:
-    """创建最小 FastAPI 应用，为后续挂载模块化路由提供统一入口。"""
+
+def create_app(
+    *,
+    event_bus: InMemoryEventBus | None = None,
+    approval_service: ApprovalService | None = None,
+) -> FastAPI:
+    """创建最小 FastAPI 应用，为后续挂载模块化路由提供统一入口。
+
+    这里允许测试注入事件总线和审批服务，目的是把依赖装配与领域行为拆开，
+    让 WebSocket、审批接口和后续 orchestrator 都能复用同一套应用工厂。
+    """
     app = FastAPI(title="Control Tower API")
+    app.state.event_bus = event_bus or InMemoryEventBus()
+    app.state.approval_service = approval_service or ApprovalService(
+        InMemoryApprovalRepository()
+    )
 
     @app.get("/health")
     async def health() -> dict[str, str]:
         """返回稳定的健康检查结果，供 smoke test 和部署探活复用。"""
         return {"status": "ok"}
 
+    app.include_router(approvals_router)
+    app.include_router(websocket_router)
     return app
