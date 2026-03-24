@@ -6,6 +6,13 @@ export interface RealtimeTaskEvent {
   payload: Record<string, unknown>;
 }
 
+/** 会话流事件和 task 流事件分开建模，便于聊天线程和右侧 inspector 走不同订阅。 */
+export interface RealtimeConversationEvent {
+  eventType: string;
+  conversationId: string;
+  payload: Record<string, unknown>;
+}
+
 export interface TaskStreamSubscription {
   close: () => void;
 }
@@ -15,6 +22,17 @@ export class RealtimeClient {
   subscribeToTask(
     _taskId: string,
     _onEvent: (event: RealtimeTaskEvent) => void,
+  ): TaskStreamSubscription {
+    return {
+      close() {
+        return undefined;
+      },
+    };
+  }
+
+  subscribeToConversation(
+    _conversationId: string,
+    _onEvent: (event: RealtimeConversationEvent) => void,
   ): TaskStreamSubscription {
     return {
       close() {
