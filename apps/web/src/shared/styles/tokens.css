@@ -1,0 +1,20 @@
+:root {
+  --bg-canvas: #f5f7fb;
+  --panel-strong: #0f172a;
+  --panel-soft: #e8eef7;
+  --text-primary: #0f172a;
+  --accent-success: #16a34a;
+  --accent-warning: #d97706;
+  --accent-danger: #dc2626;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Fira Sans", "Noto Sans SC", sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
