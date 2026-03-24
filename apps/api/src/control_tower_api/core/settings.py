@@ -1,15 +1,9 @@
-"""集中定义后端应用配置，避免配置来源分散在各个模块里。"""
+"""兼容旧导入路径的应用配置入口。"""
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from control_tower_api.config.app import AppSettings
 
 
-class Settings(BaseSettings):
-    """保存后端最小配置，并为后续数据库与外部服务配置扩展预留入口。"""
+class Settings(AppSettings):
+    """保留旧 Settings 名称，避免现有测试与导入路径在配置拆分时被打断。"""
 
-    model_config = SettingsConfigDict(
-        env_prefix="CONTROL_TOWER_",
-        extra="ignore",
-    )
-
-    app_name: str = "Control Tower"
-    environment: str = "development"
+    pass

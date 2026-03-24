@@ -1,0 +1,6 @@
+host = "127.0.0.1"
+port = 5432
+database = "control_tower"
+user = "postgres"
+password = "your-password"
+search_path = "public"

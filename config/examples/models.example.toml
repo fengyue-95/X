@@ -1,0 +1,15 @@
+[planner]
+provider = "openai"
+model = "gpt-5"
+
+[critic]
+provider = "deepseek"
+model = "deepseek-reasoner"
+
+[multimodal]
+provider = "qwen"
+model = "qwen-vl-max"
+
+[lightweight]
+provider = "ollama"
+model = "qwen2.5:7b"
