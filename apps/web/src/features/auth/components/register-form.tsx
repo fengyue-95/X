@@ -5,10 +5,15 @@ import { InviteCodeVerification, RegisterPayload } from "../../../shared/api/aut
 interface RegisterFormProps {
   onSubmit: (payload: RegisterPayload) => Promise<void> | void;
   onVerifyInviteCode: (inviteCode: string) => Promise<InviteCodeVerification>;
+  onPasswordFocusChange?: (focused: boolean) => void;
 }
 
 /** 注册表单显式暴露邀请码输入和预校验结果，为后续接真实注册流程保留稳定边界。 */
-export function RegisterForm({ onSubmit, onVerifyInviteCode }: RegisterFormProps) {
+export function RegisterForm({
+  onSubmit,
+  onVerifyInviteCode,
+  onPasswordFocusChange,
+}: RegisterFormProps) {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -70,6 +75,8 @@ export function RegisterForm({ onSubmit, onVerifyInviteCode }: RegisterFormProps
           name="password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
+          onFocus={() => onPasswordFocusChange?.(true)}
+          onBlur={() => onPasswordFocusChange?.(false)}
           placeholder="至少使用一组安全密码"
           autoComplete="new-password"
           required

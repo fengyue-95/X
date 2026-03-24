@@ -13,5 +13,6 @@ test("defaults to login page", () => {
     </MemoryRouter>,
   );
 
-  expect(screen.getByRole("heading", { name: "Control Tower" })).toBeInTheDocument();
+  expect(screen.getByLabelText("几何角色舞台")).toBeInTheDocument();
+  expect(screen.getByRole("tab", { name: "登录" })).toBeInTheDocument();
 });

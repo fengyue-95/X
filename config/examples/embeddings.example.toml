@@ -1,5 +1,13 @@
-provider = "openai"
-model = "text-embedding-3-large"
-vector_dimension = 3072
+#provider = "openai"
+#model = "text-embedding-3-large"
+#vector_dimension = 3072
+#batch_size = 32
+#default_collection = "workspace_memory"
+
+
+
+provider = "ollama"
+model = "nomic-embed-text:latest"
+vector_dimension = 768
 batch_size = 32
 default_collection = "workspace_memory"
