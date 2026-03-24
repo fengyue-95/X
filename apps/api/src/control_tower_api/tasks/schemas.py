@@ -36,3 +36,11 @@ class TaskCreationResult(BaseModel):
     task: TaskRecord
     run: RunRecord
     root_step: StepRecord
+
+
+class TaskCreateRequest(BaseModel):
+    """定义创建任务接口的输入结构。"""
+
+    workspace_id: str
+    project_id: str
+    title: str

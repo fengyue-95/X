@@ -14,6 +14,10 @@ export interface CreateTaskPayload {
   riskMode: string;
 }
 
+export interface CreateTaskResponse {
+  taskId: string;
+}
+
 /** API 客户端当前先提供稳定接口，后续再接真实后端。 */
 export class ApiClient {
   async fetchOverview(): Promise<OverviewSnapshot> {
@@ -25,8 +29,8 @@ export class ApiClient {
     };
   }
 
-  async createTask(payload: CreateTaskPayload): Promise<CreateTaskPayload> {
-    return payload;
+  async createTask(_payload: CreateTaskPayload): Promise<CreateTaskResponse> {
+    return { taskId: "task-demo" };
   }
 }
 

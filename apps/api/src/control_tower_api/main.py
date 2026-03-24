@@ -6,12 +6,15 @@ from control_tower_api.approvals.router import router as approvals_router
 from control_tower_api.approvals.service import ApprovalService, InMemoryApprovalRepository
 from control_tower_api.realtime.event_bus import InMemoryEventBus
 from control_tower_api.realtime.websocket_router import router as websocket_router
+from control_tower_api.tasks.router import router as tasks_router
+from control_tower_api.tasks.service import InMemoryTaskRepository, TaskService
 
 
 def create_app(
     *,
     event_bus: InMemoryEventBus | None = None,
     approval_service: ApprovalService | None = None,
+    task_service: TaskService | None = None,
 ) -> FastAPI:
     """创建最小 FastAPI 应用，为后续挂载模块化路由提供统一入口。
 
@@ -23,6 +26,7 @@ def create_app(
     app.state.approval_service = approval_service or ApprovalService(
         InMemoryApprovalRepository()
     )
+    app.state.task_service = task_service or TaskService(InMemoryTaskRepository())
 
     @app.get("/health")
     async def health() -> dict[str, str]:
@@ -30,5 +34,6 @@ def create_app(
         return {"status": "ok"}
 
     app.include_router(approvals_router)
+    app.include_router(tasks_router)
     app.include_router(websocket_router)
     return app

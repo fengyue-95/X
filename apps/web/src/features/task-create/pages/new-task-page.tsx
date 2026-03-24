@@ -1,9 +1,13 @@
 import { PageFrame } from "../../../shared/ui/page-frame";
 import { SectionCard } from "../../../shared/ui/section-card";
-import { TaskForm } from "../components/task-form";
+import { TaskForm, TaskFormPayload } from "../components/task-form";
+
+interface NewTaskPageProps {
+  onCreateTask?: (payload: TaskFormPayload) => void | Promise<void>;
+}
 
 /** 新建任务页强调结构化输入和执行策略预览，而不是聊天界面。 */
-export function NewTaskPage() {
+export function NewTaskPage({ onCreateTask }: NewTaskPageProps) {
   return (
     <PageFrame>
       <div className="composer-layout">
@@ -12,7 +16,7 @@ export function NewTaskPage() {
           description="先定义目标、约束和工具范围，再由 Planner 生成可并行的 DAG。"
           accent="Planner"
         >
-          <TaskForm />
+          <TaskForm onSubmit={onCreateTask} />
         </SectionCard>
 
         <SectionCard

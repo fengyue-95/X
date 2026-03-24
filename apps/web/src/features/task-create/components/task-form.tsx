@@ -1,12 +1,14 @@
 import { FormEvent } from "react";
 
+export interface TaskFormPayload {
+  goal: string;
+  constraints: string;
+  toolScope: string;
+  riskMode: string;
+}
+
 interface TaskFormProps {
-  onSubmit?: (payload: {
-    goal: string;
-    constraints: string;
-    toolScope: string;
-    riskMode: string;
-  }) => void;
+  onSubmit?: (payload: TaskFormPayload) => void | Promise<void>;
 }
 
 /** 结构化任务表单是任务入口，不用聊天气泡来伪装复杂任务输入。 */

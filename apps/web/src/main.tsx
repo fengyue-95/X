@@ -1,17 +1,23 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 
-/** 最小入口先只验证 React 应用可以正常挂载。 */
-function App() {
-  return <div>Control Tower</div>;
-}
+import { AppRouter } from "./app/router";
+import { AuthProvider } from "./app/providers/auth-provider";
+import { QueryProvider } from "./app/providers/query-provider";
 
 const rootElement = document.getElementById("root");
 
 if (rootElement) {
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
-      <App />
+      <BrowserRouter>
+        <AuthProvider>
+          <QueryProvider>
+            <AppRouter />
+          </QueryProvider>
+        </AuthProvider>
+      </BrowserRouter>
     </React.StrictMode>,
   );
 }
