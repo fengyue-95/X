@@ -6,6 +6,11 @@ from control_tower_api.approvals.router import router as approvals_router
 from control_tower_api.approvals.service import ApprovalService, InMemoryApprovalRepository
 from control_tower_api.auth.router import router as auth_router
 from control_tower_api.auth.service import AuthService, build_default_auth_service
+from control_tower_api.conversations.router import router as conversations_router
+from control_tower_api.conversations.service import (
+    ConversationService,
+    build_default_conversation_service,
+)
 from control_tower_api.realtime.event_bus import InMemoryEventBus
 from control_tower_api.realtime.websocket_router import router as websocket_router
 from control_tower_api.tasks.router import router as tasks_router
@@ -17,6 +22,7 @@ def create_app(
     event_bus: InMemoryEventBus | None = None,
     approval_service: ApprovalService | None = None,
     auth_service: AuthService | None = None,
+    conversation_service: ConversationService | None = None,
     task_service: TaskService | None = None,
 ) -> FastAPI:
     """创建最小 FastAPI 应用，为后续挂载模块化路由提供统一入口。
@@ -31,6 +37,9 @@ def create_app(
     )
     app.state.auth_service = auth_service or build_default_auth_service()
     app.state.task_service = task_service or TaskService(InMemoryTaskRepository())
+    app.state.conversation_service = conversation_service or build_default_conversation_service(
+        task_service=app.state.task_service
+    )
 
     @app.get("/health")
     async def health() -> dict[str, str]:
@@ -39,6 +48,7 @@ def create_app(
 
     app.include_router(auth_router)
     app.include_router(approvals_router)
+    app.include_router(conversations_router)
     app.include_router(tasks_router)
     app.include_router(websocket_router)
     return app

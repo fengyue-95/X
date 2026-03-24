@@ -11,10 +11,10 @@ from typing import Any
 class ConversationRecord:
     """表示一个聊天式任务会话的最小结构。"""
 
-    workspace_id: int
+    workspace_id: str | int
     title: str
     created_by: int
-    project_id: int | None = None
+    project_id: str | int | None = None
     conversation_id: int | None = None
     status: str = "active"
     last_message_at: datetime | None = None

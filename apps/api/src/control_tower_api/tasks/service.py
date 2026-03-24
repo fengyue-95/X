@@ -56,10 +56,14 @@ class TaskService:
         workspace_id: str,
         project_id: str,
         title: str,
+        user_goal: str | None = None,
     ) -> TaskCreationResult:
-        """创建任务、运行实例和根计划节点。"""
+        """创建任务、运行实例和根计划节点。
+
+        user_goal 当前先作为兼容参数保留，后续接入 PostgreSQL task 表时会落为正式字段。
+        """
         return self._task_repo.create_task_bundle(
             workspace_id=workspace_id,
             project_id=project_id,
-            title=title,
+            title=user_goal or title,
         )
