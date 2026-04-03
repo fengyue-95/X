@@ -20,7 +20,7 @@ function createJsonResponse(payload: unknown) {
   );
 }
 
-test("login success navigates to conversation page and sends a message", async () => {
+test("login success navigates to workspace placeholder page", async () => {
   const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const requestUrl = String(input);
 
@@ -57,15 +57,7 @@ test("login success navigates to conversation page and sends a message", async (
   });
   fireEvent.click(screen.getByRole("button", { name: "登录" }));
 
-  expect(await screen.findByText("任务")).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "打开工具抽屉" })).toBeInTheDocument();
-
-  fireEvent.change(screen.getByPlaceholderText("输入任务目标，系统会边聊边执行"), {
-    target: { value: "调研官网并总结接口能力" },
-  });
-  fireEvent.click(screen.getByRole("button", { name: "发送任务" }));
-
-  expect(await screen.findByText("调研官网并总结接口能力")).toBeInTheDocument();
+  expect(await screen.findByText("工作台正在重新设计")).toBeInTheDocument();
   expect(fetchMock).toHaveBeenCalledWith(
     "http://localhost:8000/api/auth/login",
     expect.objectContaining({
@@ -74,7 +66,7 @@ test("login success navigates to conversation page and sends a message", async (
   );
 });
 
-test("register success creates session and navigates to conversation page", async () => {
+test("register success creates session and navigates to workspace placeholder page", async () => {
   const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
     const requestUrl = String(input);
 
@@ -126,8 +118,7 @@ test("register success creates session and navigates to conversation page", asyn
   });
   fireEvent.click(screen.getByRole("button", { name: "注册并创建账号" }));
 
-  expect(await screen.findByText("任务")).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "打开工具抽屉" })).toBeInTheDocument();
+  expect(await screen.findByText("工作台正在重新设计")).toBeInTheDocument();
   expect(fetchMock).toHaveBeenNthCalledWith(
     1,
     "http://localhost:8000/api/auth/register",

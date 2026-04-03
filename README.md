@@ -100,3 +100,19 @@ npm run build
  cd /Users/fengyue/PycharmProjects/X/apps/api
  uv run python -m control_tower_api.auth.invite_code_cli --max-uses 3 --expires-in-days 30
 ```
+
+
+
+cd /Users/fengyue/PycharmProjects/X/backend
+
+# 如果要重建（可选）
+# rm -rf .venv
+
+# 1) 用 uv 创建虚拟环境
+uv venv .venv --python 3.12
+
+# 2) 用 uv 安装依赖
+uv pip install --python .venv/bin/python -r requirements.txt
+
+# 3) 启动后端
+uv run --python .venv/bin/python uvicorn api.index:app --host 0.0.0.0 --port 8000 --reload
