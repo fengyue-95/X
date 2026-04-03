@@ -1,3 +1,0 @@
-host = "192.168.124.69"
-port = 6333
-default_collection = "workspace_memory"

@@ -5,7 +5,7 @@
 当前仓库按以下边界组织：
 
 - `apps/api`：后端 API 与调度内核
-- `apps/web`：Web 控制台
+- `fronted`：Web 控制台
 - `docs/superpowers`：设计与实施文档
 
 当前 MVP 已具备：
@@ -60,7 +60,7 @@ uv run uvicorn control_tower_api.main:create_app --factory --host 0.0.0.0 --port
 前端：
 
 ```bash
-cd /Users/fengyue/PycharmProjects/X/apps/web
+cd /Users/fengyue/PycharmProjects/X/fronted
 npm install
 npm run dev -- --host 0.0.0.0 --port 5173
 ```
@@ -83,13 +83,20 @@ uv run pytest tests -v
 前端测试：
 
 ```bash
-cd /Users/fengyue/PycharmProjects/X/apps/web
+cd /Users/fengyue/PycharmProjects/X/fronted
 npm run test -- --run
 ```
 
 前端构建：
 
 ```bash
-cd /Users/fengyue/PycharmProjects/X/apps/web
+cd /Users/fengyue/PycharmProjects/X/fronted
 npm run build
+```
+
+
+邀请码生成：
+```bash
+ cd /Users/fengyue/PycharmProjects/X/apps/api
+ uv run python -m control_tower_api.auth.invite_code_cli --max-uses 3 --expires-in-days 30
 ```

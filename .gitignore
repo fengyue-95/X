@@ -1,5 +1,6 @@
 .idea/
 .worktrees/
+.env
 
 # Python
 __pycache__/
