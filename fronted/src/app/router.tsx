@@ -10,6 +10,14 @@ function LoginRoutePage() {
   const navigate = useNavigate();
   const authSession = useAuthSession();
 
+  if (!authSession.isReady) {
+    return null;
+  }
+
+  if (authSession.currentUser) {
+    return <Navigate to="/workspace" replace />;
+  }
+
   return (
     <LoginPage
       onLogin={async (payload) => {
@@ -25,13 +33,28 @@ function LoginRoutePage() {
   );
 }
 
+/** 工作台路由包装层负责校验登录态，未登录直接回到登录页。 */
+function WorkspaceRoutePage() {
+  const authSession = useAuthSession();
+
+  if (!authSession.isReady) {
+    return null;
+  }
+
+  if (!authSession.currentUser) {
+    return <Navigate to="/" replace />;
+  }
+
+  return <WorkspacePlaceholderPage />;
+}
+
 /** 统一声明前端页面入口，后续新增页面时都从这里挂载。 */
 export function AppRouter() {
   return (
     <AppShell>
       <Routes>
         <Route path="/" element={<LoginRoutePage />} />
-        <Route path="/workspace" element={<WorkspacePlaceholderPage />} />
+        <Route path="/workspace" element={<WorkspaceRoutePage />} />
         <Route path="*" element={<Navigate to="/workspace" replace />} />
       </Routes>
     </AppShell>

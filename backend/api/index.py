@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import os
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.cookie import router as cookie_router
+from api.cookie import set_session_cookies
 from core.auth_service import AuthService, AuthServiceError, LoginResult
 from api.user import router as user_router
 from db.invite_code_usages import InviteCodeUsagesRepository
@@ -43,6 +45,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(user_router)
+app.include_router(cookie_router)
 
 
 def _build_service(connection: object) -> AuthService:
@@ -95,12 +98,13 @@ def register(payload: RegisterRequest) -> RegisterResponse:
 
 
 @app.post("/api/auth/login", response_model=LoginResponse)
-def login(payload: LoginRequest) -> LoginResponse:
+def login(payload: LoginRequest, response: Response) -> LoginResponse:
     with get_connection() as connection:
         service = _build_service(connection)
         try:
             login_result = service.login(email=payload.email, password=payload.password)
             connection.commit()
+            set_session_cookies(response, login_result.user.id)
             return _build_login_response(login_result)
         except AuthServiceError as exc:
             connection.rollback()

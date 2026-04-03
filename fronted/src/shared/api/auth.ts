@@ -36,8 +36,18 @@ export interface InviteCodeVerification {
   message: string;
 }
 
+/** 右上角用户信息区使用的用户详情模型。 */
+export interface UserInfo {
+  id: number;
+  username: string;
+  email: string;
+  isActive: boolean;
+  isSuperuser: boolean;
+  fullName: string;
+}
+
 interface BackendAuthUser {
-  user_id: string;
+  user_id: string | number;
   email: string;
   display_name: string;
 }
@@ -54,10 +64,19 @@ interface BackendInviteCodeVerification {
   remaining_uses: number;
 }
 
+interface BackendUserInfoResponse {
+  id: number;
+  username: string;
+  email: string;
+  is_active: boolean;
+  is_superuser: boolean;
+  full_name: string;
+}
+
 /** 把后端 snake_case 用户结构映射成前端稳定的 camelCase 模型。 */
 function mapAuthUser(user: BackendAuthUser): AuthUser {
   return {
-    id: user.user_id,
+    id: String(user.user_id),
     email: user.email,
     displayName: user.display_name,
   };
@@ -82,6 +101,18 @@ function buildInviteMessage(payload: BackendInviteCodeVerification): string {
   }
 
   return "邀请码不可用，请更换后重试。";
+}
+
+/** 映射 user_info 接口返回，统一前端字段命名。 */
+function mapUserInfo(payload: BackendUserInfoResponse): UserInfo {
+  return {
+    id: payload.id,
+    username: payload.username,
+    email: payload.email,
+    isActive: payload.is_active,
+    isSuperuser: payload.is_superuser,
+    fullName: payload.full_name,
+  };
 }
 
 /** 认证客户端先稳定住调用契约，避免页面组件直接依赖 fetch 细节。 */
@@ -130,6 +161,29 @@ export class AuthApiClient {
       remainingUses: response.remaining_uses,
       message: buildInviteMessage(response),
     };
+  }
+
+  async fetchUserInfo(userId: string | number): Promise<UserInfo> {
+    const response = await requestJson<BackendUserInfoResponse>(
+      `/api/user/info?user_id=${encodeURIComponent(String(userId))}`,
+      {
+        method: "GET",
+      },
+    );
+    return mapUserInfo(response);
+  }
+
+  async restoreSession(): Promise<AuthUser> {
+    const response = await requestJson<BackendAuthUser>("/api/auth/session", {
+      method: "GET",
+    });
+    return mapAuthUser(response);
+  }
+
+  async logout(): Promise<void> {
+    await requestJson<{ status: string }>("/api/auth/logout", {
+      method: "POST",
+    });
   }
 }
 

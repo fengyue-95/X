@@ -28,6 +28,7 @@ export async function requestJson<TResponse>(
 ): Promise<TResponse> {
   const response = await fetch(`${resolveApiBaseUrl()}${path}`, {
     method: options.method ?? "GET",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
     },
